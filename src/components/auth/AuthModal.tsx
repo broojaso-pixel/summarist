@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { loginUser, registerUser, loginAsGuest } from "@/lib/auth";
 
 type AuthModalProps = {
@@ -8,11 +9,18 @@ type AuthModalProps = {
 };
 
 export default function AuthModal({ onClose }: AuthModalProps) {
+  const router = useRouter();
+
   const [isRegistering, setIsRegistering] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const enterPlatform = () => {
+    onClose();
+    router.push("/for-you");
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -26,7 +34,7 @@ export default function AuthModal({ onClose }: AuthModalProps) {
         await loginUser(email, password);
       }
 
-      onClose();
+      enterPlatform();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -40,7 +48,7 @@ export default function AuthModal({ onClose }: AuthModalProps) {
 
     try {
       await loginAsGuest();
-      onClose();
+      enterPlatform();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Guest login failed.");
     } finally {
