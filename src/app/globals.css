@@ -1400,6 +1400,7 @@ button:disabled {
 .for-you__search {
   width: 100%;
   max-width: 500px;
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 12px;
