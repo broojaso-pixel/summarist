@@ -17,12 +17,14 @@ import {
 
 import { auth } from "@/lib/firebase";
 import { logoutUser } from "@/lib/auth";
+import AuthModal from "@/components/auth/AuthModal";
 
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
 
   const [user, setUser] = useState<User | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -108,15 +110,21 @@ export default function Sidebar() {
               Logout
             </button>
           ) : (
-            <Link href="/" className="sidebar__link sidebar__auth-link">
+            <button
+              type="button"
+              className="sidebar__link sidebar__auth-link"
+              onClick={() => setIsModalOpen(true)}
+            >
               <span className="sidebar__icon" aria-hidden="true">
                 <FiLogIn />
               </span>
               Login
-            </Link>
+            </button>
           )}
         </div>
       </nav>
+
+      {isModalOpen && <AuthModal onClose={() => setIsModalOpen(false)} />}
     </aside>
   );
 }
